@@ -22,3 +22,8 @@ output "ecr_repository_url" {
   description = "URL of the application's ECR repository."
   value       = aws_ecr_repository.nextjs.repository_url
 }
+
+output "lambda_artifact_bucket_name" {
+  description = "S3 bucket used to store Python API Lambda packages."
+  value       = aws_s3_bucket.lambda_artifacts.id
+}
