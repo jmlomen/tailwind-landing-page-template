@@ -27,3 +27,13 @@ output "lambda_artifact_bucket_name" {
   description = "S3 bucket used to store Python API Lambda packages."
   value       = aws_s3_bucket.lambda_artifacts.id
 }
+
+output "lambda_function_name" {
+  description = "Name of the deployed Python API Lambda function."
+  value       = aws_lambda_function.python_api.function_name
+}
+
+output "lambda_function_arn" {
+  description = "ARN of the deployed Python API Lambda function."
+  value       = aws_lambda_function.python_api.arn
+}
