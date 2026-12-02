@@ -16,6 +16,8 @@ jobs:
   package-python-api:
     name: Package Python API for Lambda
     runs-on: ubuntu-latest
+    outputs:
+      package_s3_key: ${{ steps.upload.outputs.object_key }}
     env:
       LAMBDA_ARTIFACT_BUCKET: ${{ vars.LAMBDA_ARTIFACT_BUCKET }}
 
@@ -57,13 +59,19 @@ jobs:
           aws-region: ap-southeast-2
 
       - name: Upload Lambda package to S3
+        id: upload
         run: |
           object_key="python-api/${GITHUB_SHA}/${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.zip"
           aws s3 cp python-api.zip "s3://${LAMBDA_ARTIFACT_BUCKET}/${object_key}" --region ap-southeast-2 --no-progress
+          echo "object_key=$object_key" >> "$GITHUB_OUTPUT"
           echo "Python API Lambda package: s3://${LAMBDA_ARTIFACT_BUCKET}/${object_key}" >> "$GITHUB_STEP_SUMMARY"
 
   terraform-deploy:
+    needs: package-python-api
     runs-on: ubuntu-latest
+    env:
+      TF_VAR_lambda_artifact_bucket: ${{ vars.LAMBDA_ARTIFACT_BUCKET }}
+      TF_VAR_lambda_package_s3_key: ${{ needs.package-python-api.outputs.package_s3_key }}
 
     steps:
       - name: Checkout

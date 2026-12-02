@@ -1,5 +1,5 @@
 resource "aws_s3_bucket" "lambda_artifacts" {
-  bucket = "tailwind-landing-page-lambda-artifacts-715831355634"
+  bucket = var.lambda_artifact_bucket
 }
 
 resource "aws_s3_bucket_public_access_block" "lambda_artifacts" {
