@@ -95,10 +95,13 @@ Before deploying, configure:
 - A default VPC with at least two subnets in different Availability Zones.
 - The `AWS_ROLE_ARN` GitHub Actions secret. Its IAM role must trust this repository's GitHub Actions OIDC identity and allow Terraform to manage the configured AWS resources, push images to ECR, access the Terraform state bucket, and pass the ECS and Lambda execution roles.
 - The `LAMBDA_ARTIFACT_BUCKET` GitHub Actions repository variable. The bucket must already exist in `ap-southeast-2`, and the `AWS_ROLE_ARN` role must allow `s3:PutObject` and `s3:GetObject` to `arn:aws:s3:::<bucket-name>/python-api/*`.
+- The `LAMBDA_EXECUTION_ROLE_ARN` GitHub Actions repository variable. The referenced role is managed by the infrastructure bootstrap project and must trust `lambda.amazonaws.com`. Since this project creates `/aws/lambda/tailwind-python-api` with seven-day retention, the role needs `logs:CreateLogStream` and `logs:PutLogEvents` on that log group and its streams.
 
 The initial deployment creates the ECR repository before building and pushing the image. The deployment URL is shown in the GitHub Actions run summary and is available with `terraform -chdir=infra/terraform output -raw app_url`. The load balancer is HTTP-only; configure an ACM certificate and HTTPS listener before using this setup for production traffic. ECS tasks use public subnets to avoid NAT gateway costs.
 
 The Python API ZIP contains `sites.py` and its dependencies at the archive root and is uploaded under `python-api/<commit-sha>/<run-id>-<attempt>.zip`. Terraform deploys the `sites.handler` Python 3.12 Lambda from that exact S3 object. The function currently has no API Gateway or Function URL, so it is created but not exposed as an HTTP endpoint.
+
+If the Lambda execution role was previously created by this project's Terraform, import the existing role and its basic execution policy attachment into the bootstrap project's Terraform state before applying the bootstrap configuration. The `removed` blocks here relinquish those resources without deleting them.
 
 Run the Python API tests with:
 
