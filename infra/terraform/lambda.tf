@@ -15,19 +15,3 @@ resource "aws_lambda_function" "python_api" {
 
   depends_on = [aws_cloudwatch_log_group.lambda]
 }
-
-removed {
-  from = aws_iam_role.lambda_execution
-
-  lifecycle {
-    destroy = false
-  }
-}
-
-removed {
-  from = aws_iam_role_policy_attachment.lambda_basic_execution
-
-  lifecycle {
-    destroy = false
-  }
-}
