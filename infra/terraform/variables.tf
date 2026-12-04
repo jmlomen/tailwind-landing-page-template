@@ -38,6 +38,16 @@ variable "lambda_package_s3_key" {
   }
 }
 
+variable "lambda_execution_role_arn" {
+  description = "ARN of the Lambda execution role managed by the infrastructure bootstrap project."
+  type        = string
+
+  validation {
+    condition     = length(trimspace(var.lambda_execution_role_arn)) > 0
+    error_message = "A non-empty Lambda execution role ARN is required."
+  }
+}
+
 variable "lambda_function_name" {
   description = "Name of the Python API Lambda function."
   type        = string

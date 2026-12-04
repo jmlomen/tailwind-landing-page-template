@@ -20,6 +20,7 @@ jobs:
       package_s3_key: ${{ steps.upload.outputs.object_key }}
     env:
       LAMBDA_ARTIFACT_BUCKET: ${{ vars.LAMBDA_ARTIFACT_BUCKET }}
+      LAMBDA_EXECUTION_ROLE_ARN: ${{ vars.LAMBDA_EXECUTION_ROLE_ARN }}
 
     steps:
       - name: Checkout
@@ -29,6 +30,10 @@ jobs:
         run: |
           if [ -z "$LAMBDA_ARTIFACT_BUCKET" ]; then
             echo "Set the LAMBDA_ARTIFACT_BUCKET repository variable before running this workflow." >&2
+            exit 1
+          fi
+          if [ -z "$LAMBDA_EXECUTION_ROLE_ARN" ]; then
+            echo "Set the LAMBDA_EXECUTION_ROLE_ARN repository variable before running this workflow." >&2
             exit 1
           fi
 
@@ -71,6 +76,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       TF_VAR_lambda_artifact_bucket: ${{ vars.LAMBDA_ARTIFACT_BUCKET }}
+      TF_VAR_lambda_execution_role_arn: ${{ vars.LAMBDA_EXECUTION_ROLE_ARN }}
       TF_VAR_lambda_package_s3_key: ${{ needs.package-python-api.outputs.package_s3_key }}
 
     steps:
