@@ -21,6 +21,9 @@ export default function Navbar() {
         <Link href="/" className={linkClass("/")}>
           Home
         </Link>
+        <Link href="/sales" className={linkClass("/sales")}>
+          Sales
+        </Link>
         <Link href="/about" className={linkClass("/about")}>
           About
         </Link>

@@ -92,7 +92,8 @@ resource "aws_ecs_task_definition" "nextjs" {
     }]
     environment = [
       { name = "PORT", value = "3000" },
-      { name = "HOSTNAME", value = "0.0.0.0" }
+      { name = "HOSTNAME", value = "0.0.0.0" },
+      { name = "PYTHON_API_URL", value = aws_apigatewayv2_api.python_api.api_endpoint }
     ]
     logConfiguration = {
       logDriver = "awslogs"
