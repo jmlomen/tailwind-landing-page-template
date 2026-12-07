@@ -37,3 +37,8 @@ output "lambda_function_arn" {
   description = "ARN of the deployed Python API Lambda function."
   value       = aws_lambda_function.python_api.arn
 }
+
+output "python_api_url" {
+  description = "Public base URL for the Python API HTTP API."
+  value       = aws_apigatewayv2_api.python_api.api_endpoint
+}

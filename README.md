@@ -99,7 +99,9 @@ Before deploying, configure:
 
 The initial deployment creates the ECR repository before building and pushing the image. The deployment URL is shown in the GitHub Actions run summary and is available with `terraform -chdir=infra/terraform output -raw app_url`. The load balancer is HTTP-only; configure an ACM certificate and HTTPS listener before using this setup for production traffic. ECS tasks use public subnets to avoid NAT gateway costs.
 
-The Python API ZIP contains `sites.py` and its dependencies at the archive root and is uploaded under `python-api/<commit-sha>/<run-id>-<attempt>.zip`. Terraform deploys the `sites.handler` Python 3.12 Lambda from that exact S3 object. The function currently has no API Gateway or Function URL, so it is created but not exposed as an HTTP endpoint.
+The Python API ZIP contains `sites.py`, the `repositories` package, and their dependencies at the archive root and is uploaded under `python-api/<commit-sha>/<run-id>-<attempt>.zip`. Terraform deploys the `sites.handler` Python 3.12 Lambda from that exact S3 object and exposes it through a public API Gateway HTTP API. The API URL is shown in the GitHub Actions run summary and is available with `terraform -chdir=infra/terraform output -raw python_api_url`. The routes are `/health`, `/api/crops`, and `/api/sales`. The HTTP API allows browser requests from the deployed load balancer and `http://localhost:3000`.
+
+The API Gateway endpoint is public and currently has no authentication or throttling. Anyone with its URL can call the API; add an authorizer and suitable throttling before using it with private or production data.
 
 The Skinkandy test-data bucket is managed by Terraform as a private, AES-256-encrypted S3 bucket. After applying the Terraform infrastructure, run `npm run generate:skinkandy-data` to generate `sales.jsonl` and upload it to `s3://tailwind-landing-page-skinkandy-data-715831355634/skinkandy-test-data/latest/sales.jsonl`. The local AWS CLI must be installed and configured with credentials that allow `s3:PutObject` to that object path.
 
