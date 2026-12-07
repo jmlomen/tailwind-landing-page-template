@@ -28,11 +28,6 @@ output "lambda_artifact_bucket_name" {
   value       = aws_s3_bucket.lambda_artifacts.id
 }
 
-output "skinkandy_test_data_bucket_name" {
-  description = "S3 bucket used to store generated Skinkandy sales test data."
-  value       = aws_s3_bucket.skinkandy_test_data.id
-}
-
 output "lambda_function_name" {
   description = "Name of the deployed Python API Lambda function."
   value       = aws_lambda_function.python_api.function_name
