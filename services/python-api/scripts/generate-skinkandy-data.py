@@ -48,3 +48,4 @@ subprocess.run(
     check=True,
 )
 print(f"Uploaded generated data to {s3_uri}")
+print("The Gold transform will run asynchronously from the S3 object-created event.")
