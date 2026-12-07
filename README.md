@@ -115,6 +115,8 @@ python -m pip install -r requirements-dev.txt
 python -m pytest
 ```
 
+Pull requests targeting `main` run these tests in the `Python API tests / python-api-tests` status check. The `main` branch requires this check to pass before merging.
+
 ### Support notes
 
 This template has been developed with the App Router (`app`) and React Server Components. If you’re unfamiliar with these beta features, you can find more information about them on the Next.js beta documentation page. So, please note that any request dealing with React (e.g. extra features, customisations, et cetera) is to be considered out of the support scope.
