@@ -103,7 +103,7 @@ The Python API ZIP contains `sites.py` and its dependencies at the archive root 
 
 The Skinkandy test-data bucket is managed by Terraform as a private, AES-256-encrypted S3 bucket. After applying the Terraform infrastructure, run `npm run generate:skinkandy-data` to generate `sales.jsonl` and upload it to `s3://tailwind-landing-page-skinkandy-data-715831355634/skinkandy-test-data/latest/sales.jsonl`. The local AWS CLI must be installed and configured with credentials that allow `s3:PutObject` to that object path.
 
-The Python API's `SkinkandySalesRepository` reads that JSON Lines object using the Lambda execution role's AWS credentials. Override `SKINKANDY_DATA_BUCKET` and `SKINKANDY_DATA_KEY` to point it at another S3 object.
+The Python API's `GET /api/sales` endpoint reads that JSON Lines object through `SkinkandySalesRepository` using the Lambda execution role's AWS credentials. Override `SKINKANDY_DATA_BUCKET` and `SKINKANDY_DATA_KEY` to point it at another S3 object.
 
 If the Lambda execution role was previously created by this project's Terraform, import the existing role and its basic execution policy attachment into the bootstrap project's Terraform state before applying the bootstrap configuration. The `removed` blocks here relinquish those resources without deleting them.
 
