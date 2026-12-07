@@ -53,8 +53,8 @@ jobs:
           set -euo pipefail
           mkdir package
           python -m pip install --requirement services/python-api/requirements.txt --target package
-          cp services/python-api/sites.py package/
-          PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=package python -c "from sites import handler"
+          cp -R services/python-api/sites.py services/python-api/repositories package/
+          PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=package python -c "from sites import handler; from repositories.skinkandy_sales_repository import SkinkandySalesRepository"
           (cd package && zip -qr "$GITHUB_WORKSPACE/python-api.zip" .)
 
       - name: Configure AWS credentials

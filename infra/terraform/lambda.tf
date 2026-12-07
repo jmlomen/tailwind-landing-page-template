@@ -13,5 +13,12 @@ resource "aws_lambda_function" "python_api" {
   timeout       = 30
   memory_size   = 256
 
+  environment {
+    variables = {
+      SKINKANDY_DATA_BUCKET = aws_s3_bucket.skinkandy_test_data.id
+      SKINKANDY_DATA_KEY    = "skinkandy-test-data/latest/sales.jsonl"
+    }
+  }
+
   depends_on = [aws_cloudwatch_log_group.lambda]
 }
