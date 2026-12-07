@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
+    "generate:skinkandy-data": "python services/python-api/scripts/generate-skinkandy-data.py",
     "podman:build": "podman build --tag tailwind-landing-page:local --file Dockerfile .",
     "podman:run": "podman run --detach --replace --name tailwind-landing-page --publish 127.0.0.1:3000:3000 tailwind-landing-page:local"
   },
