@@ -101,6 +101,8 @@ The initial deployment creates the ECR repository before building and pushing th
 
 The Python API ZIP contains `sites.py` and its dependencies at the archive root and is uploaded under `python-api/<commit-sha>/<run-id>-<attempt>.zip`. Terraform deploys the `sites.handler` Python 3.12 Lambda from that exact S3 object. The function currently has no API Gateway or Function URL, so it is created but not exposed as an HTTP endpoint.
 
+The Skinkandy test-data bucket is managed by Terraform as a private, AES-256-encrypted S3 bucket. After applying the Terraform infrastructure, run `npm run generate:skinkandy-data` to generate `sales.jsonl` and upload it to `s3://tailwind-landing-page-skinkandy-data-715831355634/skinkandy-test-data/latest/sales.jsonl`. The local AWS CLI must be installed and configured with credentials that allow `s3:PutObject` to that object path.
+
 If the Lambda execution role was previously created by this project's Terraform, import the existing role and its basic execution policy attachment into the bootstrap project's Terraform state before applying the bootstrap configuration. The `removed` blocks here relinquish those resources without deleting them.
 
 Run the Python API tests with:
