@@ -7,7 +7,7 @@ import boto3
 
 
 DEFAULT_BUCKET = "tailwind-landing-page-skinkandy-data-715831355634"
-DEFAULT_KEY = "skinkandy-test-data/latest/sales.jsonl"
+DEFAULT_KEY = "skinkandy-test-data/bronze/latest/sales.jsonl"
 DEFAULT_REGION = "ap-southeast-2"
 
 

@@ -12,14 +12,20 @@ export default function Navbar() {
     }`;
 
   return (
-    <nav className="flex items-center justify-between px-8 py-4 bg-white shadow-sm">
-      <Link href="/" className="text-2xl font-bold tracking-tight">
+    <nav className="flex items-center justify-between gap-3 bg-white px-4 py-4 shadow-sm sm:px-6">
+      <Link
+        href="/"
+        className="shrink-0 text-xl font-bold tracking-tight sm:text-2xl"
+      >
         MyBrand
       </Link>
 
-      <div className="flex gap-6 text-lg">
+      <div className="flex shrink-0 gap-3 text-sm sm:gap-6 sm:text-base md:text-lg">
         <Link href="/" className={linkClass("/")}>
           Home
+        </Link>
+        <Link href="/sales" className={linkClass("/sales")}>
+          Sales
         </Link>
         <Link href="/about" className={linkClass("/about")}>
           About
