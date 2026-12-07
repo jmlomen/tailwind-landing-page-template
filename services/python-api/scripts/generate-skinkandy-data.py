@@ -8,7 +8,7 @@ import uuid
 fake = Faker()
 output_file = "sales.jsonl"
 s3_bucket = "tailwind-landing-page-skinkandy-data-715831355634"
-s3_key = "skinkandy-test-data/latest/sales.jsonl"
+s3_key = "skinkandy-test-data/bronze/latest/sales.jsonl"
 
 products = [
     "NOSE001",
