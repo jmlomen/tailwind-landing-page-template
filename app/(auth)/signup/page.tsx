@@ -1,3 +1,5 @@
+import GitHubSignInButton from "@/components/github-sign-in-button";
+
 export const metadata = {
   title: "Sign Up - Simple",
   description: "Page description",
@@ -80,9 +82,9 @@ export default function SignUp() {
             Register
           </button>
           <div className="text-center text-sm italic text-gray-400">Or</div>
-          <button className="btn w-full bg-linear-to-t from-gray-900 to-gray-700 bg-[length:100%_100%] bg-[bottom] text-white shadow-sm hover:bg-[length:100%_150%]">
+          <GitHubSignInButton className="btn w-full bg-linear-to-t from-gray-900 to-gray-700 bg-[length:100%_100%] bg-[bottom] text-white shadow-sm hover:bg-[length:100%_150%]">
             Continue with GitHub
-          </button>
+          </GitHubSignInButton>
         </div>
       </form>
 

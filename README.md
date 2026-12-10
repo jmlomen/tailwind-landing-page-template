@@ -40,6 +40,16 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
+### GitHub sign-in
+
+Create a GitHub OAuth App with the callback URL `http://localhost:3000/api/auth/callback/github`, then set the following values in `.env.local`:
+
+- `GITHUB_ID` and `GITHUB_SECRET` from the OAuth App.
+- `NEXTAUTH_SECRET`, generated with `openssl rand -base64 32`.
+- `NEXTAUTH_URL=http://localhost:3000`.
+
+Restart the development server after setting the variables. Set `NEXTAUTH_URL` to the deployed app's canonical URL and configure that URL's `/api/auth/callback/github` callback in the GitHub OAuth App for deployment.
+
 [API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
 
 The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
