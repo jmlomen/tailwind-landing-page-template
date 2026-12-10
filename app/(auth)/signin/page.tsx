@@ -1,9 +1,11 @@
-export const metadata = {
+import Link from "next/link";
+import SignInForm from "./signin-form";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
   title: "Sign In - Simple",
   description: "Page description",
 };
-
-import Link from "next/link";
 
 export default function SignIn() {
   return (
@@ -13,7 +15,7 @@ export default function SignIn() {
           <h1 className="text-4xl font-bold">Sign in to your account</h1>
         </div>
         {/* Form */}
-        <form>
+        <SignInForm>
           <div className="space-y-4">
             <div>
               <label
@@ -48,11 +50,11 @@ export default function SignIn() {
             </div>
           </div>
           <div className="mt-6">
-            <button className="btn w-full bg-linear-to-t from-blue-600 to-blue-500 bg-[length:100%_100%] bg-[bottom] text-white shadow-sm hover:bg-[length:100%_150%]">
+            <button className="btn w-full cursor-pointer bg-linear-to-t from-blue-600 to-blue-500 bg-size-[100%_100%] bg-bottom text-white shadow-sm hover:bg-size-[100%_150%]">
               Sign In
             </button>
           </div>
-        </form>
+        </SignInForm>
         {/* Bottom link */}
         <div className="mt-6 text-center">
           <Link
